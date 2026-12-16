@@ -1,0 +1,13 @@
+diff --git a/pagekit/pages.py b/pagekit/pages.py
+index 574cb92..b660714 100644
+--- a/pagekit/pages.py
++++ b/pagekit/pages.py
+@@ -11,7 +11,7 @@ def page_count(total: int, per_page: int) -> int:
+         raise ValueError("per_page must be positive")
+     if total < 0:
+         raise ValueError("total must be non-negative")
+-    return total // per_page
++    return -(-total // per_page)
+ 
+ 
+ def paginate(items: Sequence[T], page: int, per_page: int) -> list[T]:

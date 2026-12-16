@@ -1,0 +1,8 @@
+id: dev_001
+source: hand-made
+category: logic
+failing_command: python -m pytest -q tests/test_pages.py
+test_command: python -m pytest -q tests
+max_steps: 30
+ci_context: "The `test` job failed on main after a refactor of the pagination helpers."
+notes: "page_count floors instead of rounding up, so the last partial page is dropped. Hidden tests cover empty input and exact multiples, which catch `total // per_page + 1`."

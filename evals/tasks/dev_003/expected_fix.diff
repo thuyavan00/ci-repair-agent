@@ -1,0 +1,25 @@
+diff --git a/eventlog/log.py b/eventlog/log.py
+index e52182b..5755664 100644
+--- a/eventlog/log.py
++++ b/eventlog/log.py
+@@ -11,16 +11,17 @@ class Event:
+ class EventLog:
+     """An in-memory, append-only event log."""
+ 
+-    def __init__(self, source: str, tags=[]):
++    def __init__(self, source: str, tags=None):
+         self.source = source
+-        self.tags = tags
++        self.tags = list(tags) if tags is not None else []
+         self._events: list[Event] = []
+ 
+     def add_tag(self, tag: str) -> None:
+         if tag not in self.tags:
+             self.tags.append(tag)
+ 
+-    def record(self, name: str, meta={}) -> Event:
++    def record(self, name: str, meta=None) -> Event:
++        meta = dict(meta) if meta is not None else {}
+         meta.setdefault("source", self.source)
+         meta.setdefault("seq", len(self._events) + 1)
+         event = Event(seq=meta["seq"], name=name, meta=meta)

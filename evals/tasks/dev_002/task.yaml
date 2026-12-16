@@ -1,0 +1,8 @@
+id: dev_002
+source: hand-made
+category: import
+failing_command: python -m pytest -q tests
+test_command: python -m pytest -q tests
+max_steps: 30
+ci_context: "The `test` job started failing at collection time after the commit 'rename slugify -> make_slug for clarity'."
+notes: "slug.py renamed slugify to make_slug and titles.py was updated, but textkit/__init__.py still imports the old name. The public API must keep `textkit.slugify`; hidden tests also require `textkit.slug.make_slug` to keep existing (no reverting the rename)."

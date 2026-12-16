@@ -1,0 +1,8 @@
+id: dev_003
+source: hand-made
+category: logic
+failing_command: python -m pytest -q tests/test_log.py
+test_command: python -m pytest -q tests
+max_steps: 30
+ci_context: "The `test` job became order-dependent and now fails on main."
+notes: "EventLog.__init__ uses a mutable default `tags=[]` and EventLog.record uses `meta={}` and mutates it. The visible test only exercises tags; hidden tests check meta isolation too, so fixing only the symptom fails."

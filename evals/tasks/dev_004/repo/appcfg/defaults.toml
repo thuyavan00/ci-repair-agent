@@ -1,0 +1,12 @@
+[default]
+debug = false
+log_level = "INFO"
+workers = 4
+
+[development]
+debug = true
+log_level = "DEBUG"
+workers = 1
+
+[production]
+workers = 16

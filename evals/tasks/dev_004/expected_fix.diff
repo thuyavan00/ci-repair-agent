@@ -1,0 +1,13 @@
+diff --git a/appcfg/config.py b/appcfg/config.py
+index b9a7579..a42d35b 100644
+--- a/appcfg/config.py
++++ b/appcfg/config.py
+@@ -5,7 +5,7 @@ import tomllib
+ from dataclasses import dataclass
+ from pathlib import Path
+ 
+-DEFAULTS_FILE = Path("defaults.toml")
++DEFAULTS_FILE = Path(__file__).with_name("defaults.toml")
+ 
+ 
+ @dataclass(frozen=True)

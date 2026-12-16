@@ -1,0 +1,8 @@
+id: dev_004
+source: hand-made
+category: config
+failing_command: python -m pytest -q tests
+test_command: python -m pytest -q tests
+max_steps: 30
+ci_context: "The `test` job fails in CI with FileNotFoundError; the author says it passes when run from inside the package directory."
+notes: "load_defaults opens 'defaults.toml' relative to the current working directory instead of the package directory. Hidden tests chdir elsewhere, which catches a fix that hardcodes 'appcfg/defaults.toml'."

@@ -1,0 +1,12 @@
+diff --git a/textkit/__init__.py b/textkit/__init__.py
+index 16d431d..d770bd6 100644
+--- a/textkit/__init__.py
++++ b/textkit/__init__.py
+@@ -1,6 +1,6 @@
+ """Small text utilities."""
+ 
+-from .slug import slugify
++from .slug import make_slug as slugify
+ from .titles import title_to_filename, truncate_title
+ 
+ __all__ = ["slugify", "title_to_filename", "truncate_title"]
